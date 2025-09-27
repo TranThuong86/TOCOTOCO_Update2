@@ -1,4 +1,3 @@
-// LampLightController.cs
 using UnityEngine;
 
 [RequireComponent(typeof(MeshRenderer))]
@@ -24,7 +23,7 @@ public class LampLightController : MonoBehaviour
     {
         SetupLight();
         SetupMaterial();
-        ApplyLightAndEmission();
+        ApplyLightAndEmission(true); // bật lúc đầu theo isOn
     }
 
     void SetupLight()
@@ -35,13 +34,12 @@ public class LampLightController : MonoBehaviour
         }
         else if (createChildLightIfMissing)
         {
-            // tìm child Light có sẵn
             runtimeLight = GetComponentInChildren<Light>();
             if (runtimeLight == null)
             {
                 GameObject go = new GameObject(gameObject.name + "_Light");
                 go.transform.SetParent(transform, false);
-                go.transform.localPosition = Vector3.zero; // chỉnh khi cần
+                go.transform.localPosition = Vector3.zero;
                 runtimeLight = go.AddComponent<Light>();
             }
         }
@@ -65,50 +63,47 @@ public class LampLightController : MonoBehaviour
         var mr = GetComponent<MeshRenderer>();
         if (mr != null)
         {
-            // tạo instance để không thay đổi material gốc (edit-time)
-            matInstance = mr.material;
+            if (Application.isPlaying)
+                matInstance = mr.material; // runtime: tạo instance riêng
+            else
+                matInstance = mr.sharedMaterial; // edit mode: dùng sharedMaterial
         }
     }
 
-    public void ApplyLightAndEmission()
+    public void ApplyLightAndEmission(bool enabled)
     {
         if (runtimeLight != null)
-        {
-            runtimeLight.color = lightColor;
-            runtimeLight.intensity = intensity;
-            runtimeLight.range = range;
-        }
+            runtimeLight.enabled = enabled;
 
         if (matInstance != null)
         {
             if (enableEmission)
             {
-                // bật emission shader keyword, hoạt với Standard/URP shaders
                 if (!matInstance.IsKeywordEnabled("_EMISSION"))
                     matInstance.EnableKeyword("_EMISSION");
 
-                Color emissionColor = lightColor * Mathf.LinearToGammaSpace(emissionMultiplier * intensity);
-                // trường hợp shader URP/HD tên property có thể khác nhưng _EmissionColor thường works
+                Color emissionColor = enabled ? lightColor * Mathf.LinearToGammaSpace(emissionMultiplier * intensity) : Color.black;
                 matInstance.SetColor("_EmissionColor", emissionColor);
             }
             else
             {
-                if (matInstance.IsKeywordEnabled("_EMISSION"))
-                    matInstance.DisableKeyword("_EMISSION");
                 matInstance.SetColor("_EmissionColor", Color.black);
             }
         }
     }
 
+    public void SetLightEnabled(bool enabled)
+    {
+        ApplyLightAndEmission(enabled);
+    }
+
 #if UNITY_EDITOR
-    // Khi thay đổi giá trị trong Inspector, cập nhật luôn để test nhanh
     void OnValidate()
     {
         if (Application.isPlaying) return;
-        // try to show changes in editor
         SetupLight();
         SetupMaterial();
-        ApplyLightAndEmission();
+        ApplyLightAndEmission(true);
     }
 #endif
 }

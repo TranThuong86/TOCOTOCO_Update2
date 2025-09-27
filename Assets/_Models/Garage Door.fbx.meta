@@ -3,7 +3,52 @@ guid: 6f66f230db5064e8fa4fa2cad449eea4
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Brushed  Copper
+    second: {fileID: 2100000, guid: 49168b93f1ad2424aac888c08abfeca1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Brushed  Dark Metal
+    second: {fileID: 2100000, guid: 49168b93f1ad2424aac888c08abfeca1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Brushed Aluminum
+    second: {fileID: 2100000, guid: 49168b93f1ad2424aac888c08abfeca1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Brushed Aluminum 2
+    second: {fileID: 2100000, guid: 49168b93f1ad2424aac888c08abfeca1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Brushed Copper 2
+    second: {fileID: 2100000, guid: 49168b93f1ad2424aac888c08abfeca1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Generic.003
+    second: {fileID: 2100000, guid: 49168b93f1ad2424aac888c08abfeca1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint - Metallic (Black)
+    second: {fileID: 2100000, guid: 49168b93f1ad2424aac888c08abfeca1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Silver
+    second: {fileID: 2100000, guid: 49168b93f1ad2424aac888c08abfeca1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Steel - Satin
+    second: {fileID: 2100000, guid: 49168b93f1ad2424aac888c08abfeca1, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
