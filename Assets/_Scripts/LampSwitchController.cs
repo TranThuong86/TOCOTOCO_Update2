@@ -13,7 +13,7 @@ public class LampSwitchController : MonoBehaviour
     [Header("Animator cho công tắc")]
     public Animator switchAnimator;
 
-    bool isOn = false;
+    bool isOn = true;
     bool isPlayerNear = false;
 
     void Start()
@@ -25,7 +25,7 @@ public class LampSwitchController : MonoBehaviour
         foreach (var lamp in controlledLamps)
         {
             if (lamp != null)
-                lamp.SetLightEnabled(isOn);
+                lamp.ApplyLightAndEmission(isOn);
         }
     }
 
@@ -42,7 +42,7 @@ public class LampSwitchController : MonoBehaviour
         foreach (var lamp in controlledLamps)
         {
             if (lamp != null)
-                lamp.SetLightEnabled(isOn);
+                lamp.ApplyLightAndEmission(isOn);
         }
         Debug.Log(isOn);
         if (switchAnimator != null && isOn)

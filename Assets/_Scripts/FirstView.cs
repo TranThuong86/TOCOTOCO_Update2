@@ -8,17 +8,19 @@ public class FirstPersonController : MonoBehaviour
     public float mouseSensitivity = 100f;
     public Transform playerBody;        // Player (Capsule)
     public Transform playerCamera;      // Camera con trong Player
+    public Rigidbody rb;
 
     float xRotation = 0f;
 
     [Header("Movement")]
     public float speed = 5f;
+    public float jumpForce = 10f;
     public float runMultiplier = 2f;    // tốc độ chạy khi Shift trái
     public float slowMultiplier = 0.5f; // tốc độ chậm khi Shift phải
 
     void Start()
     {
-        //Cursor.lockState = CursorLockMode.Locked;
+        Cursor.lockState = CursorLockMode.Locked;
     }
 
     void Update()
@@ -65,6 +67,11 @@ public class FirstPersonController : MonoBehaviour
             direction -= playerBody.right;
         if (Input.GetKey(KeyCode.D))
             direction += playerBody.right;
+
+        rb.MovePosition(rb.position + direction.normalized * speed * Time.deltaTime);
+
+        if (Input.GetKeyDown(KeyCode.J))
+            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
 
         // Q = chéo trái (tiến + trái)
         if (Input.GetKey(KeyCode.Q))
