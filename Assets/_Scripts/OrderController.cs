@@ -125,12 +125,12 @@ public class OrderController : MonoBehaviour
                 acpText.gameObject.SetActive(false);
                 orderDone = true; // báo order thành công
 
-                //// truyền orderList cho spawner và gọi spawn
-                //if (spawner != null)
-                //{
-                //    spawner.orderList = orderList;
-                //    spawner.SpawnModelsAtFixedPositions();
-                //}
+                // truyền orderList cho spawner và gọi spawn
+                if (spawner != null)
+                {
+                    spawner.orderList = orderList;
+                    //spawner.SpawnModelsAtFixedPositions();
+                }
 
                 StartCoroutine(ShowMoveText()); // hiện moveText 1 giây
                 confirmed = true;
@@ -195,7 +195,7 @@ public class OrderController : MonoBehaviour
             if (spawner != null)
             {
                 spawner.orderList = orderList;
-                spawner.SpawnModelsAtFixedPositions();
+                //spawner.SpawnModelsAtFixedPositions();
             }
         }
     }
